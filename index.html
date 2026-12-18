@@ -2,9 +2,15 @@
 <html>
     <head>
         <title>Sabah's Portfolio</title>
-        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://cdn.tailwindcss.com"> 
+        </script>
+        <script>    tailwind.config = {darkMode: "class" }
+        </script>
     </head>
-    <body class="text-center bg-gray-800 p-10">
+    <body class="text-center p-10 bg-amber-100 dark:bg-gray-800 ">
+        <div class="text-right"> 
+            <button id="theme" class="italic underline font-semibold text-lg text-blue-950 dark:text-yellow-100" >light</button> 
+        </div>
         <h1 class="text-red-500 text-5xl font-semibold">Hello there! I'm Sabah.</h1>
         <p class="text-lg">I'm an 18 year old from Bangladesh who is currently studying for his A levels. This website will showcase all the stuff I've made or achieved and all the stuff I'm currently working on.
             Right now, I'm working for the Hackclub Phantom program.
@@ -13,10 +19,28 @@
         <p class="text-lg">I love physics and maths, and making or engineering a bunch of stuff. I'm also into videogames and movies, with my most recent favourite game being Hollow Knight: Silksong. </p>
         <p class="text-lg">I'm also very much into arts—I can play the guitar and draw.
         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRBKvtcpr7f3sYu6o1aXS9l8aIDZ4Khn5bDPuvX1KAQYwmSY-cOnIj5zCy&s=10" alt="silksanity" class="w-64 rounded-lg shadow-lg mx-auto" />
-        <h3 class="italic text-red-500 mt-10 text-sm text-slate-300">To learn more about me:   </h3>
-        <p> <a href="https://www.instagram.com/ahmedsabahalam?evlk=eDl3ZW5kaTVnZmtv" class="text-red-500 underline hover:text-red-950">Instagram</a></p1>
+        <h3 class="italic mt-10 text-sm   text-slate-500 dark:text-slate-300">To learn more about me:   </h3>
+        <p> <a href="https://www.instagram.com/ahmedsabahalam?evlk=eDl3ZW5kaTVnZmtv" class="text-red-500 underline hover:text-red-950">Instagram</a></p>
         <p><a href="https://discord.com/users/1169261856351866934" class="text-red-500 underline hover:text-red-950">Discord</a></p> 
         <p><a href="https://github.com/sabah-alam" class="text-red-500 underline hover:text-red-950">Github</a></p>
-        <p><a href="https://geeklogue.substack.com" class="text-red-500 underline hover:text-red-950">Geeklogue</a></p>    
+        <p><a href="https://geeklogue.substack.com" class="text-red-500 underline hover:text-red-950">Geeklogue</a></p>
+       
+       <script>const root=document.documentElement
+        const btn = document.getElementById('theme')
+        
+        function updateText() {
+            btn.textContent= root.classList.contains('dark')
+            ? 'light'
+            : 'dark'
+        }
+        
+        if (localStorage.getItem('theme') !== 'light') root.classList.add('dark')
+        updateText()
+
+        btn.addEventListener('click', () => {
+            root.classList.toggle('dark')
+            localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light')
+            updateText()
+        })</script>
     </body>
 </html>
